@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>రైతు సారధి - Rythu Saaradhi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h2>రైతు సారధి</h2>
+                        <span>Rythu Saaradhi</span>
+                    </div>
+                    <nav class="nav" id="nav">
+                        <a href="#/home" class="nav-link active" data-page="home">
+                            <span data-translate="home">హోమ్</span>
+                        </a>
+                        <a href="#/mandi-prices" class="nav-link" data-page="mandi-prices">
+                            <span data-translate="mandiPrices">మండీ ధరలు</span>
+                        </a>
+                        <a href="#/historical" class="nav-link" data-page="historical">
+                            <span data-translate="historicalData">చారిత్రక డేటా</span>
+                        </a>
+                        <a href="#/predictor" class="nav-link" data-page="predictor">
+                            <span data-translate="pricePredictor">ధర అంచనా</span>
+                        </a>
+                        <a href="#/mandis" class="nav-link" data-page="mandis">
+                            <span data-translate="mandiList">మండీ జాబితా</span>
+                        </a>
+                    </nav>
+                    <div class="header-actions">
+                        <div class="language-switcher">
+                            <select id="languageSelect" class="form-control">
+                                <option value="telugu">తెలుగు</option>
+                                <option value="english">English</option>
+                                <option value="tamil">தமிழ்</option>
+                            </select>
+                        </div>
+                        <div class="auth-actions" id="authActions">
+                            <button class="btn btn--outline btn--sm" id="loginBtn" data-translate="login">లాగిన్</button>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main" id="mainContent">
+            <!-- Home Page -->
+            <div class="page" id="home-page">
+                <section class="hero">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1 data-translate="welcome">రైతు సారధికి స్వాగతం</h1>
+                            <p class="hero-subtitle" data-translate="tagline">మార్కెట్ ఇంటెలిజెన్స్‌తో రైతులను శక్తివంతం చేయడం</p>
+                            <div class="feature-grid">
+                                <div class="feature-card">
+                                    <div class="feature-icon">📊</div>
+                                    <h3 data-translate="realtimePrices">రియల్ టైమ్ మార్కెట్ ధరలు</h3>
+                                    <p data-translate="realtimePricesDesc">ఆంధ్రప్రదేశ్ మరియు తమిళనాడులోని మండీల నుండి రియల్ టైమ్ కూరగాయల ధరలు</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">📈</div>
+                                    <h3 data-translate="historicalTrends">చారిత్రక ధర ట్రెండ్లు</h3>
+                                    <p data-translate="historicalTrendsDesc">చారిత్రక ధర ట్రెండ్లు మరియు విశ్లేషణలు</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🎯</div>
+                                    <h3 data-translate="pricePrediction">ధర అంచనా</h3>
+                                    <p data-translate="pricePredictionDesc">సమాచార అమ్మకం నిర్ణయాల కోసం ధర అంచనా</p>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">🗂️</div>
+                                    <h3 data-translate="mandiDirectory">పూర్తి మండీ డైరెక్టరీ</h3>
+                                    <p data-translate="mandiDirectoryDesc">రాష్ట్రం, జిల్లా, మండలం వారీగా మండీ జాబితాలు</p>
+                                </div>
+                            </div>
+                            <div class="cta-buttons">
+                                <button class="btn btn--primary btn--lg" id="getStartedBtn" data-translate="getStarted">ప్రారంభించండి</button>
+                                <button class="btn btn--secondary btn--lg" id="exploreBtn" data-translate="explorePrices">ధరలు చూడండి</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="latest-prices">
+                    <div class="container">
+                        <h2 data-translate="latestPrices">తాజా ధరలు</h2>
+                        <div class="price-cards" id="latestPricesGrid">
+                            <!-- Latest prices will be populated here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Login Page -->
+            <div class="page hidden" id="login-page">
+                <div class="container">
+                    <div class="auth-container">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" data-tab="login" data-translate="login">లాగిన్</button>
+                            <button class="auth-tab" data-tab="register" data-translate="register">నమోదు</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form class="auth-form" id="loginForm">
+                            <h2 data-translate="login">లాగిన్</h2>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="username">వినియోగదారు పేరు</label>
+                                <input type="text" class="form-control" id="loginUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="password">పాస్‌వర్డ్</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <div class="demo-accounts">
+                                <p><strong>Demo Accounts:</strong></p>
+                                <p>Admin: 22BCE1401 / Abhinav@45</p>
+                                <p>Price Adder: adder12 / Adding@123</p>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width" data-translate="login">లాగిన్</button>
+                        </form>
+
+                        <!-- Register Form -->
+                        <form class="auth-form hidden" id="registerForm">
+                            <h2 data-translate="register">నమోదు</h2>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="name">పేరు</label>
+                                <input type="text" class="form-control" id="registerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="email">ఇమెయిల్</label>
+                                <input type="email" class="form-control" id="registerEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="username">వినియోగదారు పేరు</label>
+                                <input type="text" class="form-control" id="registerUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="password">పాస్‌వర్డ్</label>
+                                <input type="password" class="form-control" id="registerPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width" data-translate="register">నమోదు</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div class="page hidden" id="admin-page">
+                <div class="container">
+                    <h1 data-translate="admin">అడ్మిన్ పానెల్</h1>
+                    <div id="adminContent">
+                        <!-- Admin content will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Adder Dashboard -->
+            <div class="page hidden" id="price-adder-page">
+                <div class="container">
+                    <h1 data-translate="priceAdder">ధర ఎంట్రీ</h1>
+                    <div id="priceAdderContent">
+                        <!-- Price adder content will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farmer Dashboard -->
+            <div class="page hidden" id="farmer-page">
+                <div class="container">
+                    <h1 data-translate="farmer">రైతు పోర్టల్</h1>
+                    <div id="farmerContent">
+                        <!-- Farmer content will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mandi Prices Page -->
+            <div class="page hidden" id="mandi-prices-page">
+                <div class="container">
+                    <h1 data-translate="mandiPrices">మండీ ధరలు</h1>
+                    
+                    <div class="location-filters">
+                        <div class="filter-row">
+                            <select class="form-control" id="stateSelect">
+                                <option value="" data-translate="selectState">రాష్ట్రాన్ని ఎంచుకోండి</option>
+                            </select>
+                            <select class="form-control" id="districtSelect" disabled>
+                                <option value="" data-translate="selectDistrict">జిల్లాను ఎంచుకోండి</option>
+                            </select>
+                            <select class="form-control" id="mandalSelect" disabled>
+                                <option value="" data-translate="selectMandal">మండలాన్ని ఎంచుకోండి</option>
+                            </select>
+                            <select class="form-control" id="mandiSelect" disabled>
+                                <option value="" data-translate="selectMandi">మండీని ఎంచుకోండి</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="price-actions" id="priceActions">
+                        <!-- Add price form for price adders -->
+                    </div>
+
+                    <div class="prices-table-container">
+                        <table class="prices-table">
+                            <thead>
+                                <tr>
+                                    <th data-translate="vegetable">కూరగాయ</th>
+                                    <th data-translate="mandi">మండీ</th>
+                                    <th data-translate="price">ధర (₹/కేజీ)</th>
+                                    <th data-translate="date">తేదీ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pricesTableBody">
+                                <!-- Prices will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Data Page -->
+            <div class="page hidden" id="historical-page">
+                <div class="container">
+                    <h1 data-translate="historicalData">చారిత్రక డేటా</h1>
+                    
+                    <div class="chart-filters">
+                        <select class="form-control" id="chartVegetableSelect">
+                            <option value="" data-translate="selectVegetable">కూరగాయ ఎంచుకోండి</option>
+                        </select>
+                        <select class="form-control" id="chartMandiSelect">
+                            <option value="" data-translate="selectMandi">మండీ ఎంచుకోండి</option>
+                        </select>
+                        <input type="date" class="form-control" id="startDate">
+                        <input type="date" class="form-control" id="endDate">
+                        <button class="btn btn--primary" id="updateChartBtn" data-translate="updateChart">చార్ట్ అప్‌డేట్ చేయండి</button>
+                    </div>
+
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Predictor Page -->
+            <div class="page hidden" id="predictor-page">
+                <div class="container">
+                    <h1 data-translate="pricePredictor">ధర అంచనా</h1>
+                    
+                    <div class="predictor-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" data-translate="vegetable">కూరగాయ</label>
+                                <select class="form-control" id="predictorVegetableSelect">
+                                    <option value="" data-translate="selectVegetable">కూరగాయ ఎంచుకోండి</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="mandi">మండీ</label>
+                                <select class="form-control" id="predictorMandiSelect">
+                                    <option value="" data-translate="selectMandi">మండీ ఎంచుకోండి</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="predictionPeriod">అవధి (రోజులు)</label>
+                                <select class="form-control" id="predictionDays">
+                                    <option value="7">7 రోజులు</option>
+                                    <option value="15">15 రోజులు</option>
+                                    <option value="30">30 రోజులు</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-translate="predictionModel">మాడల్</label>
+                                <select class="form-control" id="predictionModel">
+                                    <option value="trend">Trend Based (75%)</option>
+                                    <option value="seasonal">Seasonal Pattern (68%)</option>
+                                    <option value="ml">Machine Learning (82%)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary" id="predictBtn" data-translate="predict">అంచనా వేయండి</button>
+                    </div>
+
+                    <div class="prediction-results" id="predictionResults">
+                        <!-- Prediction results will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mandi Directory Page -->
+            <div class="page hidden" id="mandis-page">
+                <div class="container">
+                    <h1 data-translate="mandiList">మండీ జాబితా</h1>
+                    
+                    <div class="mandi-search">
+                        <input type="text" class="form-control" id="mandiSearchInput" placeholder="మండీ వెతకండి...">
+                        <button class="btn btn--primary" id="searchMandisBtn" data-translate="search">వెతకండి</button>
+                    </div>
+
+                    <div class="mandi-hierarchy" id="mandiHierarchy">
+                        <!-- Mandi hierarchy will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>రైతు సారధి</h3>
+                        <p data-translate="aboutDesc">రైతు సారధి రైతులకు సమగ్ర మార్కెట్ ఇంటెలిజెన్స్ మరియు అంచనా విశ్లేషణలను అందించడం ద్వారా వ్యవసాయ మార్కెట్లలో సమాచార అసమానతను తగ్గించడానికి రూపొందించబడింది.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="quickLinks">వేగ లింకులు</h4>
+                        <ul>
+                            <li><a href="#/home" data-translate="home">హోమ్</a></li>
+                            <li><a href="#/mandi-prices" data-translate="mandiPrices">మండీ ధరలు</a></li>
+                            <li><a href="#/predictor" data-translate="pricePredictor">ధర అంచనా</a></li>
+                            <li><a href="#/mandis" data-translate="mandiList">మండీ జాబితా</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4 data-translate="contact">సంప్రదింపు</h4>
+                        <p>ఇమెయిల్: info@rythusaaradhi.com</p>
+                        <p>ఫోన్: +91-40-1234-5678</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 రైతు సారధి - Rythu Saaradhi. <span data-translate="allRightsReserved">అన్ని హక్కులు సురక్షితం</span>.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modals -->
+        <div class="modal hidden" id="addPriceModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 data-translate="addPrice">ధర జోడించండి</h3>
+                    <button class="modal-close" id="closeAddPriceModal">&times;</button>
+                </div>
+                <form id="addPriceForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label" data-translate="vegetable">కూరగాయ</label>
+                            <select class="form-control" id="addPriceVegetable" required>
+                                <option value="" data-translate="selectVegetable">కూరగాయ ఎంచుకోండి</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-translate="mandi">మండీ</label>
+                            <select class="form-control" id="addPriceMandi" required>
+                                <option value="" data-translate="selectMandi">మండీ ఎంచుకోండి</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-translate="price">ధర (₹/కేజీ)</label>
+                            <input type="number" class="form-control" id="addPriceValue" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-translate="date">తేదీ</label>
+                            <input type="date" class="form-control" id="addPriceDate" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn--secondary" onclick="app.closeModal('addPriceModal')" data-translate="cancel">రద్దు చేయండి</button>
+                        <button type="submit" class="btn btn--primary" data-translate="save">సేవ్ చేయండి</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal hidden" id="addVegetableModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 data-translate="addVegetable">కూరగాయ జోడించండి</h3>
+                    <button class="modal-close" onclick="app.closeModal('addVegetableModal')">&times;</button>
+                </div>
+                <form id="addVegetableForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">English Name</label>
+                            <input type="text" class="form-control" id="addVegetableEnglish" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telugu Name</label>
+                            <input type="text" class="form-control" id="addVegetableTelugu" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tamil Name</label>
+                            <input type="text" class="form-control" id="addVegetableTamil" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-translate="category">వర్గం</label>
+                            <select class="form-control" id="addVegetableCategory" required>
+                                <option value="">వర్గం ఎంచుకోండి</option>
+                                <option value="Fruit Vegetables">పండ్ల కూరగాయలు</option>
+                                <option value="Leafy Vegetables">ఆకు కూరగాయలు</option>
+                                <option value="Root Vegetables">వేర్ కూరగాయలు</option>
+                                <option value="Tuber Vegetables">గడ్డ కూరగాయలు</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn--secondary" onclick="app.closeModal('addVegetableModal')" data-translate="cancel">రద్దు చేయండి</button>
+                        <button type="submit" class="btn btn--primary" data-translate="save">సేవ్ చేయండి</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
